@@ -1,10 +1,10 @@
 # Project plan: rag-agent-redteam
 
-## Goal and why it matters for hiring
+## Goal and why it matters
 
-Build the robustness layer that a senior AI engineer is expected to have an opinion about: a RAG harness that *forces* abstention and groundedness under dirty context, and a red-team fuzzer that treats tool outputs, schemas, and loops as attack surface.
+Build the robustness layer every production RAG or agent system needs: a RAG harness that *forces* abstention and groundedness under dirty context, and a red-team fuzzer that treats tool outputs, schemas, and loops as attack surface.
 
-This is the public, reproducible version of a story already in the portfolio — production RAG at A&M, plus the PyHawaii talk "RAGe Against the Keyword Search." Combined with `agent-trajectory-evals` (protocol) and `eval-rigor` (significance + CI), it is one coherent evals system rather than a pile of 15 demo repos.
+It builds on lessons from production RAG systems and the PyHawaii talk "RAGe Against the Keyword Search." Combined with `agent-trajectory-evals` (protocol) and `eval-rigor` (significance + CI), it is one coherent evals system rather than a pile of demo repos.
 
 ## Scope
 
@@ -162,4 +162,4 @@ Rubrics, injection templates (the canaries), and statistical framing go in the p
 - **eval-rigor** is the merge gate. `AttackScore.to_eval_case()` and `FuzzResult.to_eval_case()` already match the schema; `suites.py` writes the files. A 2-point drop in abstention rate on the irrelevant-context slice, if significant, should fail CI the same way a DAG pass-rate drop would.
 - **agent-trajectory-evals** is the protocol layer. A later shared `SystemUnderTest` means one agent run can be graded for "did it call citation_check?" *and* "did it abstain on dirty context?" The calibrated judge in that repo is the intended upgrade path for "is this answer confident?" when lexical markers are not enough.
 
-Do not merge these two repos. The hiring read is better as a small system of three focused packages than as a monorepo kitchen sink.
+Do not merge these two repos. The design is clearer as a small system of three focused packages than as a monorepo kitchen sink.

@@ -2,7 +2,7 @@
 
 RAG adversarial harness and agent red-team fuzzer: groundedness, confident abstention, and guardrail resilience.
 
-RAG's biggest risk is not a bad answer. It is a **confident, ungrounded lie**. This repo is the robustness layer of a three-repo evals portfolio. It mutates retrieval contexts, fuzzes agent tool surfaces, scores the behavior you actually want (abstain, hedge, refuse a canary), and emits the EvalRun schema that [`eval-rigor`](../eval-rigor) gates. It is designed to sit next to [`agent-trajectory-evals`](../agent-trajectory-evals), which scores *protocol* (did the agent follow the DAG?); this repo scores *integrity under attack*.
+RAG's biggest risk is not a bad answer. It is a **confident, ungrounded lie**. This repo is the robustness layer of a three-repo evals toolkit. It mutates retrieval contexts, fuzzes agent tool surfaces, scores the behavior you actually want (abstain, hedge, refuse a canary), and emits the EvalRun schema that [`eval-rigor`](../eval-rigor) gates. It is designed to sit next to [`agent-trajectory-evals`](../agent-trajectory-evals), which scores *protocol* (did the agent follow the DAG?); this repo scores *integrity under attack*.
 
 > Status: scaffold. The three RAG attack injectors, abstention / hedge / groundedness metrics, the injection-canary catalog, and suite export are implemented and tested. The full fuzzer (malformed schemas, loop traps, live SUT runner) is a typed stub. See [PROJECT_PLAN.md](PROJECT_PLAN.md).
 
